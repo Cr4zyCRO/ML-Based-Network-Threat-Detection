@@ -6,7 +6,7 @@ def test_scan_inside_one_window_is_detected():
     assert len(alerts) == 1
     assert alerts[0]["source"] == "10.0.0.9"
 
-def test_scan_split_across_window_boundery_is_detected():
+def test_scan_split_across_window_boundary_is_detected():
     # 120 ports in 4 seconds, straddling a 10 s block boundary
     events = [(1798.0, "10.0.0.9", p) for p in range(1, 61)]
     events += [(1802.0, "10.0.0.9", p) for p in range(61, 121)]
