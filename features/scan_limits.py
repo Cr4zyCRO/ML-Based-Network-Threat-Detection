@@ -23,7 +23,7 @@ def load_attempts(conn_log, own_ips):
     with open(conn_log) as file:
         for line in file:
             record = json.loads(line)
-            if record.get("proro") != "tcp":
+            if record["proto"] != "tcp":
                 continue
             # "S" first in the history means: the source sent SYN
             if not record.get("history", "").startswith("S"):
@@ -48,8 +48,9 @@ def main():
         # threshold=0 gives the highest port count of every source
         peaks = [a["peak_unique_ports"] for a in detect_scans(events, seconds, threshold=0)]
         table[name] = [sum(peak > limit for peak in peaks) for limit in LIMITS]
-        print("Number of sources the detector would report:")
-        print(pl.DataFrame(table))
+    
+    print("Number of sources the detector would report:")
+    print(pl.DataFrame(table))
 
 if __name__ == "__main__":
     main()
