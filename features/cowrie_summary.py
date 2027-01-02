@@ -36,7 +36,7 @@ def load_logins(folder):
 
 def load_own_ips(folder):
     """Read my own IP addresses (one per line), so my tests are not counted as attacks"""
-    path = Path(folder) / "my_ips.txt"
+    path = Path(folder).parent / "my_ips.txt"
     if not path.exists():
         return []
     return [line.strip() for line in path.read_text().splitlines() if line.strip()]
